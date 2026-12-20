@@ -4,6 +4,70 @@
 
 document.addEventListener('DOMContentLoaded', function () {
 
+  // --- Theme toggle ---
+  const themeToggle = document.getElementById('themeToggle');
+  const savedTheme = localStorage.getItem('portfolio-theme');
+  if (savedTheme === 'dark') document.body.classList.add('dark-theme');
+  const syncThemeIcon = () => {
+    const isDark = document.body.classList.contains('dark-theme');
+    themeToggle.innerHTML = isDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+    themeToggle.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+  };
+  if (themeToggle) {
+    syncThemeIcon();
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark-theme');
+      localStorage.setItem('portfolio-theme', document.body.classList.contains('dark-theme') ? 'dark' : 'light');
+      syncThemeIcon();
+    });
+  }
+
+  // --- Project filters ---
+  const projectFilters = document.querySelectorAll('.project-filter');
+  const projectItems = document.querySelectorAll('.project-item');
+  projectFilters.forEach(button => {
+    button.addEventListener('click', () => {
+      projectFilters.forEach(item => item.classList.remove('active'));
+      button.classList.add('active');
+      const filter = button.dataset.filter;
+      projectItems.forEach(item => {
+        const categories = item.dataset.category || '';
+        item.classList.toggle('hidden-project', filter !== 'all' && !categories.includes(filter));
+      });
+    });
+  });
+
+  // --- Scroll progress bar ---
+  const scrollProgress = document.getElementById('scrollProgress');
+  const updateScrollProgress = () => {
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+    scrollProgress.style.width = progress + '%';
+    const ring = document.querySelector('.scroll-ring-progress');
+    if (ring) ring.style.strokeDashoffset = String(132 - (132 * progress / 100));
+  };
+  window.addEventListener('scroll', updateScrollProgress, { passive: true });
+  updateScrollProgress();
+
+  // --- Subtle hero photo parallax ---
+  const hero = document.getElementById('home');
+  const heroPhoto = document.querySelector('.hero-photo-ring');
+  if (hero && heroPhoto && window.matchMedia('(pointer: fine)').matches) {
+    hero.addEventListener('mousemove', (event) => {
+      const rect = hero.getBoundingClientRect();
+      const x = (event.clientX - rect.left - rect.width / 2) / rect.width;
+      const y = (event.clientY - rect.top - rect.height / 2) / rect.height;
+      heroPhoto.style.setProperty('--parallax-x', (x * 8).toFixed(2) + 'px');
+      heroPhoto.style.setProperty('--parallax-y', (y * 8).toFixed(2) + 'px');
+      heroPhoto.style.marginLeft = 'var(--parallax-x)';
+      heroPhoto.style.marginTop = 'var(--parallax-y)';
+    });
+    hero.addEventListener('mouseleave', () => {
+      heroPhoto.style.marginLeft = '0';
+      heroPhoto.style.marginTop = '0';
+    });
+  }
+
   // --- Navbar scroll effect ---
   const navbar = document.getElementById('navbar');
   window.addEventListener('scroll', () => {
@@ -14,22 +78,16 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 
-  // --- Active nav link on scroll ---
-  const sections = document.querySelectorAll('section[id]');
+  // --- Active navigation item for the current page ---
   const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        navLinks.forEach(link => {
-          link.classList.remove('active');
-          if (link.getAttribute('href') === '#' + entry.target.id) {
-            link.classList.add('active');
-          }
-        });
-      }
-    });
-  }, { threshold: 0.4 });
-  sections.forEach(s => observer.observe(s));
+  const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+  navLinks.forEach(link => {
+    const linkPage = link.getAttribute('href').split('#')[0];
+    const isCurrentPage = linkPage === currentPage;
+    link.classList.toggle('active', isCurrentPage);
+    if (isCurrentPage) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
 
   // --- Scroll to top button ---
   const scrollBtn = document.getElementById('scrollTop');
