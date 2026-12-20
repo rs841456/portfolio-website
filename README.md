@@ -1,122 +1,84 @@
-# 🌐 Rajan Kumar — Portfolio Website
+# Rajan Kumar — Portfolio Website
 
-A personal portfolio website built to showcase my skills, projects, and experience as an aspiring **Data Analyst**.
+A responsive, multi-page portfolio showcasing Rajan Kumar's background, data analytics skills, projects, certificates, and contact information.
 
----
+## Pages
 
-## 📌 Live Preview
+- **Home** — Introduction, profile photo, key skills, and resume download
+- **About** — Education, professional journey, career objective, and resume preview
+- **Skills** — Technical, analytics, and soft skills
+- **Projects** — Project summaries with category filters and links to dashboards and repositories
+- **Certificates** — Certificates and credentials
+- **Contact** — Contact details and an interactive message form
 
-> Deploy on GitHub Pages to get a live link (see setup below).
+Every page shares the same navigation, footer, and light/dark theme toggle. The selected theme is saved in the browser and stays consistent while navigating between pages.
 
----
+## Features
 
-## 🧑‍💻 About Me
+- Responsive layout for desktop, tablet, and mobile
+- Persistent mobile page navigation for one-tap switching between sections
+- Persistent light and dark themes
+- Separate HTML page for each main portfolio section
+- Project filters for Power BI, Excel, and SQL
+- Typing effect, scroll progress indicator, and back-to-top button
+- Scroll-triggered card animations and page transitions in supported browsers
+- Reduced-motion support for visitors who prefer fewer animations
+- Resume preview and PDF download
+- Contact form with client-side submission feedback
 
-**Rajan Kumar**  
-B.Tech in Computer Science — NIMS University, Jaipur (2022–2026)  
-📍 Rajokri, New Delhi  
-📧 rs8595984@gmail.com  
-🔗 [LinkedIn](https://linkedin.com/in/rajan-kumar-15519a2b8) | [GitHub](https://github.com/rs841456)
+> The contact form currently provides an on-page confirmation; it does not send messages to an email service.
 
----
+## Built With
 
-## 🛠️ Tech Stack Used in Portfolio
+- HTML5 and CSS3
+- Vanilla JavaScript
+- Bootstrap 5
+- Font Awesome
+- AOS (Animate On Scroll)
 
-| Technology | Purpose |
-|------------|---------|
-| HTML5 | Page structure |
-| CSS3 | Styling & animations |
-| JavaScript (Vanilla) | Interactivity, typing effect, scroll behavior |
-| Bootstrap 5 | Responsive layout |
-| Font Awesome | Icons |
+## Project Structure
 
----
-
-## ✨ Features
-
-- 🔤 Typing animation for roles (Data Analyst, Power BI Developer, etc.)
-- 📱 Fully responsive — works on mobile, tablet, and desktop
-- 🔝 Scroll-to-top button
-- 🧭 Active nav link highlight on scroll
-- 💬 Contact form with submit animation
-- 🎴 Staggered card animations using Intersection Observer
-- 📄 Resume download button
-
----
-
-## 📂 Project Structure
-
-```
+```text
 portfolio-website/
-├── index.html       # Main HTML file
-├── style.css        # All custom styles
-├── script.js        # JavaScript logic
-├── Rajan_Kumar_Resume.pdf   # Resume (PDF)
-└── README.md        # This file
+├── index.html                 # Home
+├── about.html                 # About and resume
+├── skills.html                # Skills
+├── projects.html              # Projects and filters
+├── certificates.html          # Certificates
+├── contact.html               # Contact form and details
+├── style.css                  # Shared styling, themes, and animations
+├── script.js                  # Shared interactions
+├── rajan-about.png            # Profile photo
+├── Rajan_Kumar_Resume.pdf     # Resume
+└── README.md
 ```
 
----
+## Run Locally
 
-## 🚀 How to Run Locally
+Clone the repository:
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/rs841456/portfolio-website.git
-   ```
+```bash
+git clone https://github.com/rs841456/portfolio-website.git
+cd portfolio-website
+```
 
-2. **Navigate into the folder**
-   ```bash
-   cd portfolio-website
-   ```
+Open `index.html` in a browser, or start a local static server from the project folder:
 
-3. **Open in browser**
-   ```bash
-   # Simply open index.html in any browser
-   # Or use VS Code Live Server extension
-   ```
+```bash
+python -m http.server 8000
+```
 
----
+Then visit `http://localhost:8000`.
 
-## 🌍 Deploy on GitHub Pages
+## Deploy with GitHub Pages
 
-1. Push your code to a GitHub repository
-2. Go to **Settings → Pages**
-3. Under **Source**, select `main` branch and `/ (root)` folder
-4. Click **Save** — your site will be live at:
-   ```
-   https://rs841456.github.io/portfolio-website/
-   ```
+1. Push the project to GitHub.
+2. Open the repository's **Settings → Pages**.
+3. Choose the `main` branch and the root (`/`) folder as the publishing source.
+4. Save the settings and open the Pages URL shown by GitHub.
 
----
+## Contact
 
-## 📊 Featured Projects
-
-### 🏥 Hospital Emergency Room Dashboard
-- Built with: **Advanced Excel, Power Query, Pivot Tables**
-- Interactive monthly dashboard tracking KPIs — Total Patients, Wait Time, Satisfaction Score
-- [View on GitHub](https://github.com/rs841456)
-
-### 🏏 IPL Data Analysis 2008–2026
-- Built with: **SQL Server, Excel, Power BI, DAX**
-- Analyzed 1,243 matches across 19 seasons with interactive 4-page Power BI dashboard
-- [View on GitHub](https://github.com/rs841456)
-
----
-
-## 🏅 Certifications
-
-- 📜 Get Started Building with Power BI — Microsoft
-- 📜 Data Analytics Masters 2025 — Udemy
-- 📜 Business English: Basics
-
----
-
-## 📬 Contact
-
-Feel free to reach out via the **Contact section** on the website or directly at:  
-📧 **rs8595984@gmail.com**  
-📞 **+91-9257679558**
-
----
-
-⭐ *If you like this portfolio, consider giving the repo a star!*
+- Email: [rs8595984@gmail.com](mailto:rs8595984@gmail.com)
+- [LinkedIn](https://www.linkedin.com/in/rajan-kumar-15519a2b8)
+- [GitHub](https://github.com/rs841456)

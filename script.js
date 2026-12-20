@@ -79,7 +79,7 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   // --- Active navigation item for the current page ---
-  const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+  const navLinks = document.querySelectorAll('.navbar-nav .nav-link, .mobile-page-nav .mobile-nav-link');
   const currentPage = window.location.pathname.split('/').pop() || 'index.html';
   navLinks.forEach(link => {
     const linkPage = link.getAttribute('href').split('#')[0];
